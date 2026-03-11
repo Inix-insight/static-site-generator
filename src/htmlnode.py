@@ -17,3 +17,24 @@ class HTMLNode:
     def __repr__(self):
         return f"HTML({self.tag}, {self.value}, {self.children}, {self.props})"
     
+class LeafNode(HTMLNode):
+    def __init__(self, tag, value, props=None):
+        super().__init__(tag, value, props=props)
+    
+    def to_html(self):
+        if not self.value:
+            raise ValueError
+        if not self.tag:
+            return self.value
+        html = "<" + self.tag + self.props_to_html() + ">"
+        html += self.value
+        html += "</" + self.tag + ">"
+        return html
+    
+    def __repr__(self):
+        return f"LeafNode({self.tag}, {self.value}, {self.props})"
+    
+
+
+
+    
