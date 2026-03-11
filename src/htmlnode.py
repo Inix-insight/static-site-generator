@@ -1,0 +1,19 @@
+class HTMLNode:
+    def __init__(self, tag=None, value=None, children=None, props=None):
+        self.tag = tag
+        self.value = value
+        self.children = [] if children is None else children
+        self.props = {} if props is None else props
+    
+    def to_html(self):
+        raise NotImplementedError()
+
+    def props_to_html(self):
+        html = ""
+        for key, value in self.props.items():
+            html += " " + key + "=\"" + value + "\""
+        return html
+    
+    def __repr__(self):
+        return f"HTML({self.tag}, {self.value}, {self.children}, {self.props})"
+    
